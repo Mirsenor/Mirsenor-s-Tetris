@@ -11,7 +11,7 @@
 #define SHAPESIZE 4
 #define SPAWNPOSX 3
 #define SPAWNPOSY 20
-#define SHAPECOUNT 6
+#define SHAPECOUNT 7
 #define COLORCOUNT 7
 #define INTERVAL 300
 
@@ -171,15 +171,6 @@ int main(int argc, char *argv[]) {
                             shape_pos.x++;
                         }
                         break;
-                    case SDLK_UP:
-                        shape_direction = rotate_shape(shape_number, shape_direction, RIGHT, shape_pos);
-                        break;
-                    case SDLK_D:
-                        shape_direction = rotate_shape(shape_number, shape_direction, RIGHT, shape_pos);
-                        break;
-                    case SDLK_A:
-                        shape_direction = rotate_shape(shape_number, shape_direction, LEFT, shape_pos);
-                        break;
                     case SDLK_DOWN:
                         if (check_shape_move(shape_pos, DOWN)) {
                             shape_pos.y--;
@@ -194,6 +185,15 @@ int main(int argc, char *argv[]) {
                                 break;
                             }
                         }
+                        break;
+                    case SDLK_UP:
+                        shape_direction = rotate_shape(shape_number, shape_direction, RIGHT, shape_pos);
+                        break;
+                    case SDLK_D:
+                        shape_direction = rotate_shape(shape_number, shape_direction, RIGHT, shape_pos);
+                        break;
+                    case SDLK_A:
+                        shape_direction = rotate_shape(shape_number, shape_direction, LEFT, shape_pos);
                         break;
                 }
             }
