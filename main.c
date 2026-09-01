@@ -60,7 +60,7 @@ bool check_shape_turn(int shape_number, int direction, position shape_pos) {
         for (int j = 0; j < SHAPESIZE; j++) {
             if (shapes[shape_number][direction][i][j]) {
                 if (shape_pos.x + j >= 0 && shape_pos.x + j < WIDTH) {
-                    if (field[SHAPESIZE - 1 - (shape_pos.y + i)][shape_pos.x + j] != 0) {
+                    if (field[(SHAPESIZE - 1 - i) + shape_pos.y][shape_pos.x + j] != 0) {
                         return false;
                     }
                 }
